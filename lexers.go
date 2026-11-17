@@ -441,6 +441,14 @@ var lexer_swift = "" +
 	"pair [([{]\n" +
 	"unpair [)\\]}]\n" +
 	""
+var lexer_tal = "" +
+	"whitespace [ \\t\\r\\n]+\n" +
+	"comment \\((?s:.*?)\\)\n" +
+	"string \"[^\\n]*\n" +
+	"string '(\\\\.|[^'\\s])\n" +
+	"number #[0-9a-fA-F]{2}(?:[0-9a-fA-F]{2})?\n" +
+	"keyword \\b(BRK|LIT|INC|POP|DUP|SWP|OVR|ROT|EQU|NEQ|GTH|LTH|JMP|JCN|JSR|STH|LDZ|LDR|STZ|STR|LDA|STA|DEI|DEO|ADD|SUB|MUL|DIV|AND|ORA|EOR|SFT|JCI|JMI|JSI)[2kr]{0,3}\\b\n" +
+	""
 var lexer_toml = "" +
 	"whitespace [ \\t\\r\\n]+\n" +
 	"comment #[^\\n]*\n" +

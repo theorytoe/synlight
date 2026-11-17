@@ -39,6 +39,7 @@ supported langs:
 - dockerfile (Dockerfile)
 - diff (.diff, .patch)
 - html (.html, .htm, .xhtml, .xml, .svg)
+- uxntal (.tal, .uxntal)
 
 Lexers live in `lexers/*.txt`, one token per line as `name regex`. The
 `lexers.go` file is generated from them:

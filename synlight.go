@@ -307,6 +307,11 @@ func New(options Options) *Lighter {
 	hl.aliases["ads"] = "adb"
 	hl.aliases["gpr"] = "adb"
 
+	// uxntal
+	hl.AddLexer("tal", strings.NewReader(lexer_tal))
+	hl.aliases["uxn"] = "tal"
+	hl.aliases["uxntal"] = "tal"
+
 	return hl
 }
 
