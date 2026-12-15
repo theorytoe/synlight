@@ -33,6 +33,7 @@ supported langs:
 - toml (.toml)
 - ini (.ini, .conf, .cfg, .desktop, .service, .env)
 - markdown (.md, .mkd)
+- runo (.runo)
 - shell (.sh, .bash, .zsh, .ksh)
 - css (.css)
 - make (.mk, .mak, Makefile)

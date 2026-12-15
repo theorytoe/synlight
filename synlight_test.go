@@ -3,6 +3,7 @@ package synlight
 import (
 	"io/ioutil"
 	"os"
+	"strings"
 	"testing"
 )
 

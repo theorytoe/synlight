@@ -1,0 +1,15 @@
+whitespace [ \t]+
+newline:0:1 \n
+newline:1:1 \n
+pair:1:0 ^\.begin\b
+unpair:1:0 ^\.end\b
+builtin:1:0 ^\.(h[1-6]|title|hr|img|code|quote|table)\b
+builtin:1:0 ^\.[a-zA-Z][a-zA-Z0-9_-]*
+builtin:1:0 ^-+[ \t]
+builtin:1:0 ^#+[ \t]
+string `[^`\n]*`
+builtin \[[^\]\n]*\]\([^)\n]*\)
+text [a-zA-Z][a-zA-Z0-9+.-]*://[^ \t\n)]*
+builtin \*[^ \t*][^*\n]*\*
+builtin /[^ \t/\n][^/\n]*/
+operator --+

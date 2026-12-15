@@ -235,6 +235,9 @@ func New(options Options) *Lighter {
 	hl.aliases["md"] = "markdown"
 	hl.aliases["mkd"] = "markdown"
 
+	// runo (libssg markup)
+	hl.AddLexer("runo", strings.NewReader(lexer_runo))
+
 	// shell
 	hl.AddLexer("shell", strings.NewReader(lexer_shell))
 	hl.aliases["sh"] = "shell"
@@ -351,7 +354,10 @@ func (hl *Lighter) Highlight(data []byte, filename string, w io.Writer) {
 	}
 
 	dataloc := 0
-	state := 0
+	// Scanning starts in the line-start state: position 0 begins a
+	// line, and lexers enter it from a newline token (:0:1), leaving it
+	// on the first match or on the no-match reset below.
+	state := 1
 	pairidx := uint(0)
 	for dataloc < len(data) {
 	restart:
@@ -411,7 +417,8 @@ func (hl *Lighter) HighlightExt(data []byte, extension string, w io.Writer) {
 	}
 
 	dataloc := 0
-	state := 0
+	// See Highlight: scanning starts in the line-start state.
+	state := 1
 	pairidx := uint(0)
 	for dataloc < len(data) {
 	restart:

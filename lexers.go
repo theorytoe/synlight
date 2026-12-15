@@ -397,6 +397,23 @@ var lexer_rs = "" +
 	"pair [([{]\n" +
 	"unpair [)\\]}]\n" +
 	""
+var lexer_runo = "" +
+	"whitespace [ \\t]+\n" +
+	"newline:0:1 \\n\n" +
+	"newline:1:1 \\n\n" +
+	"pair:1:0 ^\\.begin\\b\n" +
+	"unpair:1:0 ^\\.end\\b\n" +
+	"builtin:1:0 ^\\.(h[1-6]|title|hr|img|code|quote|table)\\b\n" +
+	"builtin:1:0 ^\\.[a-zA-Z][a-zA-Z0-9_-]*\n" +
+	"builtin:1:0 ^-+[ \\t]\n" +
+	"builtin:1:0 ^#+[ \\t]\n" +
+	"string `[^`\\n]*`\n" +
+	"builtin \\[[^\\]\\n]*\\]\\([^)\\n]*\\)\n" +
+	"text [a-zA-Z][a-zA-Z0-9+.-]*://[^ \\t\\n)]*\n" +
+	"builtin \\*[^ \\t*][^*\\n]*\\*\n" +
+	"builtin /[^ \\t/\\n][^/\\n]*/\n" +
+	"operator --+\n" +
+	""
 var lexer_shell = "" +
 	"whitespace [ \\t\\r\\n]+\n" +
 	"comment #[^\\n]*\n" +
